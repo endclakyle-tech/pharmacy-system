@@ -1,8 +1,4 @@
 #!/bin/bash
-echo "=== Caching config ==="
-php artisan config:cache || true
-php artisan route:cache || true
-
 echo "=== Running Migrations ==="
 php artisan migrate --force || echo "Warning: Migration had issues, continuing..."
 
