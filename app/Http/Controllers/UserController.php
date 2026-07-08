@@ -8,24 +8,23 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    public function __construct()
+    private function checkAdmin()
     {
-        $this->middleware(function ($request, $next) {
-            if (!auth()->check() || !auth()->user()->isAdmin()) {
-                abort(403, 'Access denied. Admins only.');
-            }
-            return $next($request);
-        });
+        if (!auth()->check() || !auth()->user()->isAdmin()) {
+            abort(403, 'Access denied. Admins only.');
+        }
     }
 
     public function index()
     {
+        $this->checkAdmin();
         $users = User::orderBy('role')->orderBy('name')->get();
         return view('users.index', compact('users'));
     }
 
     public function store(Request $request)
     {
+        $this->checkAdmin();
         $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email',
@@ -45,6 +44,7 @@ class UserController extends Controller
 
     public function destroy($id)
     {
+        $this->checkAdmin();
         $user = User::findOrFail($id);
         if ($user->id === auth()->id()) {
             return redirect()->back()->with('error', 'You cannot delete your own account!');
