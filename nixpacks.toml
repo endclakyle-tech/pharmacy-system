@@ -1,0 +1,11 @@
+[phases.setup]
+nixPkgs = ["php83", "php83Extensions.sockets", "php83Extensions.pdo", "php83Extensions.pdo_pgsql", "php83Extensions.mbstring", "php83Extensions.tokenizer", "php83Extensions.xml", "php83Extensions.ctype", "php83Extensions.curl", "php83Extensions.fileinfo", "php83Extensions.openssl", "composer"]
+
+[phases.install]
+cmds = ["composer install --optimize-autoloader --no-dev --no-interaction --ignore-platform-reqs"]
+
+[phases.build]
+cmds = []
+
+[start]
+cmd = "bash start.sh"
